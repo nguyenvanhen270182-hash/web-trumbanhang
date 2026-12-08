@@ -1,25 +1,27 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FacePos - Bán Hàng In Bill | App Tính Tiền & In Bill Bluetooth Siêu Tốc</title>
-    <meta name="description" content="FacePos - Bán Hàng In Bill: Giải pháp chốt đơn, in bill Bluetooth & tạo mã VietQR tự động siêu tốc. Bán Offline 100%, đồng bộ Google Drive, mua 1 lần dùng trọn đời. Dùng thử miễn phí 21 ngày trên Google Play.">
-    
-    <!-- Tailwind CSS & FontAwesome ok-->
+    <title>Hên Nguyễn — Giải Pháp Kho Lạnh, Thủy Sản & FacePos</title>
+    <meta name="description" content="Hên Nguyễn — Trang giới thiệu hệ thống Quản Lý Kho, Sơ Đồ Cont và ứng dụng FacePos - Bán Hàng In Bill.">
+
+    <!-- Tailwind CSS & FontAwesome -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+
     <style>
         body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
-        .hero-bg { 
-            background: radial-gradient(circle at top right, #1d4ed8, #0f172a 80%); 
+        .home-hero-bg {
+            background: radial-gradient(circle at top right, #0284c7, #0f172a 78%);
         }
-        
+        .hero-bg {
+            background: radial-gradient(circle at top right, #1d4ed8, #0f172a 80%);
+        }
+
         /* Video Phone Frame (Khung điện thoại dọc 9:18.5) */
         .video-phone-frame {
             width: 100%;
@@ -114,7 +116,7 @@
             transform: scale(1.03);
         }
 
-        /* Nút Ghim Nổi (Floating Action Button) */
+        /* Nút Ghim Nổi */
         .pinned-tester-btn {
             position: fixed;
             bottom: 24px;
@@ -131,40 +133,43 @@
 </head>
 <body class="bg-slate-50 text-slate-800 scroll-smooth antialiased pb-12">
 
-<!-- KHỐI HEADER CỐ ĐỊNH CHỐNG TRÀN -->
+<!-- HEADER CHUNG -->
 <div class="sticky top-0 z-50">
- 
-    <!-- Header Navigation -->
     <nav class="bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <!-- Logo -->
-            <a href="#" class="flex items-center gap-2.5 hover:opacity-90 transition">
-                <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shadow-md shadow-blue-500/30">
-                    <i class="fa-solid fa-cash-register"></i>
+            <!-- Logo Hên Nguyễn (Về trang giới thiệu) -->
+            <a href="#home" onclick="showView('home')" class="flex items-center gap-2.5 hover:opacity-90 transition">
+                <span class="w-9 h-9 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center text-base font-black shadow-md">
+                    HN
                 </span>
                 <div class="flex flex-col text-left">
-                    <span class="text-base sm:text-lg font-black text-blue-700 tracking-tight leading-none">FACEPOS</span>
-                    <span class="text-[11px] font-bold text-slate-500 leading-tight">Bán Hàng In Bill</span>
+                    <span class="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-none">HÊN NGUYỄN</span>
+                    <span class="text-[11px] font-bold text-slate-500 leading-tight">Trang Giới Thiệu</span>
                 </div>
             </a>
-            
-            <!-- Menu Desktop -->
+
+            <!-- Danh sách liên kết trên Header -->
             <div class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-700">
-                <a href="#chplay-guide" class="hover:text-blue-600 text-emerald-600 font-extrabold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-rotate text-emerald-500"></i> Hướng Dẫn Cập Nhật
+                <a href="#home" onclick="showView('home')" id="navHomeLink" class="hover:text-blue-600 text-slate-900 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-house text-slate-500"></i> Giới Thiệu
                 </a>
-                <a href="#features" class="hover:text-blue-600 transition">Tính Năng</a>
-                <a href="#demo" class="hover:text-blue-600 transition">Mô Phỏng POS</a>
-                <a href="#videos" class="hover:text-blue-600 transition">Video Thao Tác</a>
-                <a href="#pricing" class="hover:text-blue-600 transition">Bảng Giá</a>
+                <a href="#facepos" onclick="showView('facepos')" id="navFaceposLink" class="hover:text-blue-600 text-blue-700 font-extrabold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-cash-register"></i> FacePos
+                </a>
+                <a href="https://kho.hennguyen.com" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-700 text-slate-800 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-warehouse text-cyan-600"></i> Qly Kho
+                </a>
+                <a href="https://sodocont.hennguyen.com" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-700 text-slate-800 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-boxes-stacked text-indigo-600"></i> Sơ Đồ Cont
+                </a>
             </div>
-            
+
             <!-- Right Actions -->
             <div class="flex items-center gap-2">
-                <a href="https://play.google.com/store/apps/details?id=com.hennguyen.trumbanhang" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center gap-1.5">
-                    <i class="fa-brands fa-google-play text-white text-base"></i>
-                    <span>Tải Trên Google Play</span>
-                </a>
+                <button onclick="showView('facepos')" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-md shadow-blue-600/20 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-cash-register"></i>
+                    <span>Xem FacePos</span>
+                </button>
 
                 <button onclick="toggleMobileNav()" aria-label="Mở menu" class="md:hidden p-2 text-slate-700 hover:text-blue-600 focus:outline-none rounded-lg border border-slate-200">
                     <i id="navMenuIcon" class="fa-solid fa-bars text-base"></i>
@@ -174,686 +179,774 @@
 
         <!-- Mobile Menu -->
         <div id="mobileDropdown" class="hidden md:hidden bg-white border-t border-slate-100 px-5 py-4 space-y-3 shadow-lg">
-            <a href="https://play.google.com/store/apps/details?id=com.hennguyen.trumbanhang" target="_blank" class="block text-emerald-600 font-extrabold text-sm py-1">
-                <i class="fa-brands fa-google-play text-emerald-500 w-5"></i> Cài Đặt Từ Google Play
+            <a href="#home" onclick="showView('home'); toggleMobileNav()" class="block text-slate-800 font-extrabold text-sm py-1">
+                <i class="fa-solid fa-house text-slate-600 w-5"></i> Trang Giới Thiệu Hên Nguyễn
             </a>
-            <a href="#chplay-guide" onclick="toggleMobileNav()" class="block text-slate-700 font-bold text-sm hover:text-blue-600 py-1">
-                <i class="fa-solid fa-rotate text-blue-500 w-5"></i> Hướng Dẫn Cập Nhật
+            <a href="#facepos" onclick="showView('facepos'); toggleMobileNav()" class="block text-blue-700 font-extrabold text-sm py-1">
+                <i class="fa-solid fa-cash-register text-blue-600 w-5"></i> FacePos (Bán Hàng In Bill)
             </a>
-            <a href="#features" onclick="toggleMobileNav()" class="block text-slate-700 font-bold text-sm hover:text-blue-600 py-1">
-                <i class="fa-solid fa-star text-blue-500 w-5"></i> Tính Năng
+            <a href="https://kho.hennguyen.com" target="_blank" rel="noopener noreferrer" class="block text-slate-800 font-bold text-sm hover:text-cyan-700 py-1">
+                <i class="fa-solid fa-warehouse text-cyan-600 w-5"></i> Qly Kho
             </a>
-            <a href="#demo" onclick="toggleMobileNav()" class="block text-slate-700 font-bold text-sm hover:text-blue-600 py-1">
-                <i class="fa-solid fa-laptop-code text-blue-500 w-5"></i> Mô Phỏng POS
-            </a>
-            <a href="#videos" onclick="toggleMobileNav()" class="block text-slate-700 font-bold text-sm hover:text-blue-600 py-1">
-                <i class="fa-solid fa-images text-blue-500 w-5"></i> Video & Thao Tác
-            </a>
-            <a href="#pricing" onclick="toggleMobileNav()" class="block text-slate-700 font-bold text-sm hover:text-blue-600 py-1">
-                <i class="fa-solid fa-tags text-blue-500 w-5"></i> Bảng Giá 999k
+            <a href="https://sodocont.hennguyen.com" target="_blank" rel="noopener noreferrer" class="block text-slate-800 font-bold text-sm hover:text-indigo-700 py-1">
+                <i class="fa-solid fa-boxes-stacked text-indigo-600 w-5"></i> Sơ Đồ Cont
             </a>
             <a href="#contact" onclick="toggleMobileNav()" class="block text-blue-600 font-bold text-sm py-1">
-                <i class="fa-solid fa-headset text-blue-600 w-5"></i> Hỗ Trợ & Kích Hoạt Key
+                <i class="fa-solid fa-headset text-blue-600 w-5"></i> Liên Hệ Hỗ Trợ
             </a>
         </div>
     </nav>
 </div>
 
-<!-- NÚT GHIM NỔI GÓC PHẢI MÀN HÌNH -->
-<a href="https://play.google.com/store/apps/details?id=com.hennguyen.trumbanhang" target="_blank" class="pinned-tester-btn bg-slate-900 hover:bg-black text-white border border-emerald-500 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-2xl flex items-center gap-2.5 transition">
-    <i class="fa-brands fa-google-play text-emerald-400 text-2xl"></i>
-    <div class="text-left">
-        <div class="text-[9px] text-emerald-400 uppercase tracking-wide font-black">Chính thức trên</div>
-        <div>Google Play Store</div>
-    </div>
-</a>
+<!-- ===================================================================== -->
+<!-- 1. TRANG GIỚI THIỆU HÊN NGUYỄN (HIỆN MẶC ĐỊNH KHI VÀO HENNGUYEN.COM) -->
+<!-- ===================================================================== -->
+<main id="homeView" class="min-h-[75vh]">
+    <header class="home-hero-bg text-white py-16 sm:py-24 px-4 sm:px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-6">
+                <i class="fa-solid fa-user-check text-amber-300"></i> HÊN NGUYỄN — GIẢI PHÁP VẬN HÀNH THỰC TẾ
+            </div>
 
-<!-- Hero Section -->
-<header class="hero-bg text-white py-14 sm:py-20 px-4 sm:px-6 text-center shadow-lg relative overflow-hidden">
-    <div class="max-w-4xl mx-auto relative z-10">
-        
-        <!-- BADGE CHÍNH THỨC -->
-        <div class="inline-flex items-center gap-2.5 bg-gradient-to-r from-emerald-500/25 via-teal-500/20 to-blue-500/25 border border-emerald-400/50 backdrop-blur-md px-4 py-2 rounded-full mb-5 shadow-lg">
-            <span class="flex h-2.5 w-2.5 relative">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-            </span>
-            <span class="text-xs sm:text-sm font-extrabold text-emerald-300">
-                <i class="fa-brands fa-google-play text-emerald-400 mr-1"></i>
-                Đã chính thức phát hành trên Google Play Store
-            </span>
-        </div>
-        <br class="hidden sm:inline">
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-5 leading-tight text-white">
+                Chào Mừng Đến Với Hên Nguyễn
+            </h1>
 
-        <div class="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 backdrop-blur-md text-blue-200 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-6 shadow-inner">
-            <i class="fa-solid fa-bolt text-yellow-400"></i> FACEPOS — GIẢI PHÁP TÍNH TIỀN OFFLINE 100% TRÊN ĐIỆN THOẠI, IN BILL BLUETOOTH & TẠO MÃ VIETQR SIÊU NHANH
-        </div>
-        
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-5 leading-tight text-white drop-shadow-sm">
-            FACEPOS - BÁN HÀNG IN BILL
-        </h1>
-        
-        <p class="text-base sm:text-xl text-slate-200 mb-8 max-w-2xl mx-auto leading-relaxed font-normal">
-            Giải pháp chốt đơn, in bill Bluetooth khổ 58mm hoặc 80mm & tạo mã VietQR tự động siêu tốc.<br class="hidden sm:inline">
-            <span class="block text-sm sm:text-base text-cyan-200 mt-2 font-medium">
-                ⚡ Tùy biến theo nhu cầu: Tích hợp trọn gói xuất nhập tồn kho & chấm công tự động ngay trên điện thoại.
-            </span>
-            <span class="text-amber-300 font-bold bg-amber-400/10 px-2 py-0.5 rounded border border-amber-300/20 inline-block mt-3">Mua 1 lần dùng trọn đời — Trải nghiệm full tính năng 21 ngày miễn phí!</span>
-        </p>
-
-        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href="https://play.google.com/store/apps/details?id=com.hennguyen.trumbanhang" target="_blank" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-black py-4 px-8 rounded-2xl shadow-xl shadow-emerald-500/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
-                <i class="fa-brands fa-google-play text-2xl"></i>
-                <span>CÀI ĐẶT TRÊN GOOGLE PLAY</span>
-            </a>
-            
-            <a href="#chplay-guide" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 active:scale-95 text-white border border-white/20 font-bold py-4 px-8 rounded-2xl backdrop-blur-md transition-all flex items-center justify-center gap-2">
-                <i class="fa-solid fa-cloud-arrow-down text-lg"></i> Hướng Dẫn Đồng Bộ Dữ Liệu
-            </a>
-        </div>
-    </div>
-</header>
-
-<!-- SECTION HƯỚNG DẪN CHUYỂN ĐỔI SANG GOOGLE PLAY (KHÔNG MẤT DỮ LIỆU) -->
-<section id="chplay-guide" class="py-16 px-4 bg-slate-100 border-b border-slate-200 scroll-mt-24">
-    <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-10">
-            <span class="bg-blue-100 text-blue-800 text-xs font-black px-3.5 py-1 rounded-full uppercase tracking-wider">
-                <i class="fa-solid fa-shield-halved text-blue-600 mr-1"></i> An Toàn Dữ Liệu 100%
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-3">3 Bước Nâng Cấp Sang Bản Google Play</h2>
-            <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl mx-auto">
-                Nếu bạn từng cài bản cài đặt thử nghiệm trước đây, hãy làm theo 3 bước đơn giản dưới đây để chuyển sang bản chính thức trên CH Play mà <strong>không lo mất dữ liệu</strong>:
+            <p class="text-base sm:text-xl text-slate-200 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Xây dựng công cụ gọn nhẹ, thực dụng phục vụ quản lý kho lạnh, sắp xếp sơ đồ container và bán hàng in bill nhanh chóng.
             </p>
-        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <!-- Bước 1 -->
-            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-blue-300 transition">
-                <div>
-                    <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white font-black flex items-center justify-center mb-4 text-base shadow-md shadow-blue-500/20">
-                        1
-                    </div>
-                    <h3 class="font-extrabold text-slate-900 text-base mb-2">Sao Lưu Dữ Liệu</h3>
-                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
-                        Mở app đang dùng ➔ Vào mục <strong>Cài đặt</strong> ➔ Chọn <strong>Sao lưu Google Drive</strong> (hoặc sao lưu nội bộ). Đảm bảo xuất hiện thông báo sao lưu thành công.
-                    </p>
-                </div>
-                <div class="w-full bg-blue-50 text-blue-700 font-bold text-xs py-2.5 px-3 rounded-xl text-center flex items-center justify-center gap-2 border border-blue-200">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                    <span>Dữ liệu an toàn trên Drive</span>
-                </div>
-            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="showView('facepos')" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black py-4 px-8 rounded-2xl shadow-xl transition flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-cash-register text-lg"></i>
+                    <span>VÀO TRANG FACEPOS</span>
+                </button>
 
-            <!-- Bước 2 -->
-            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-amber-300 transition">
-                <div>
-                    <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white font-black flex items-center justify-center mb-4 text-base shadow-md shadow-amber-500/20">
-                        2
-                    </div>
-                    <h3 class="font-extrabold text-slate-900 text-base mb-2">Gỡ Bỏ Bản Cũ</h3>
-                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
-                        Nhấn giữ biểu tượng app trên màn hình điện thoại ➔ Chọn <strong>Gỡ cài đặt</strong> để tránh tình trạng xung đột cập nhật gói giữa phiên bản cũ và mới.
-                    </p>
-                </div>
-                <div class="w-full bg-amber-50 text-amber-800 font-bold text-xs py-2.5 px-3 rounded-xl text-center flex items-center justify-center gap-2 border border-amber-200">
-                    <i class="fa-solid fa-trash-can"></i>
-                    <span>Xóa bản cài đặt cũ</span>
-                </div>
-            </div>
+                <a href="https://kho.hennguyen.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-cyan-600 hover:bg-cyan-500 active:scale-95 text-white font-black py-4 px-8 rounded-2xl shadow-xl transition flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-warehouse text-lg"></i>
+                    <span>QUẢN LÝ KHO</span>
+                </a>
 
-            <!-- Bước 3 -->
-            <div class="bg-white p-6 rounded-3xl border-2 border-emerald-500 shadow-lg flex flex-col justify-between relative overflow-hidden">
-                <div class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase">
-                    CH PLAY CHÍNH THỨC
-                </div>
-                <div>
-                    <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white font-black flex items-center justify-center mb-4 text-base shadow-md shadow-emerald-500/20">
-                        3
-                    </div>
-                    <h3 class="font-extrabold text-slate-900 text-base mb-2">Cài Từ CH Play & Phục Hồi</h3>
-                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
-                        Bấm nút bên dưới để tải bản chính thức từ Google Play. Mở app mới ➔ Vào <strong>Cài đặt</strong> ➔ Chọn <strong>Khôi phục dữ liệu</strong> để nhận lại toàn bộ danh mục và hóa đơn.
-                    </p>
-                </div>
-                <a href="https://play.google.com/store/apps/details?id=com.hennguyen.trumbanhang" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl text-center flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition">
-                    <i class="fa-brands fa-google-play"></i>
-                    <span>Cài Đặt Trên Google Play</span>
+                <a href="https://sodocont.hennguyen.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-black py-4 px-8 rounded-2xl shadow-xl transition flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-boxes-stacked text-lg"></i>
+                    <span>SƠ ĐỒ CONT</span>
                 </a>
             </div>
         </div>
+    </header>
 
-        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl flex items-start gap-3 text-emerald-900 text-xs sm:text-sm">
-            <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5 shrink-0"></i>
-            <div>
-                <strong>Lợi ích khi cài từ Google Play:</strong> Từ nay về sau, các tính năng mới và các bản vá sẽ được hệ thống Google Play tự động cập nhật mượt mà, bảo mật cao nhất và tương thích hoàn hảo với mọi dòng máy Android.
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- TÍNH NĂNG NỔI BẬT -->
-<section id="features" class="py-16 px-4 max-w-6xl mx-auto">
-    <div class="text-center mb-12">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Tại sao nên chọn FacePos - Bán Hàng In Bill?</h2>
-        <p class="text-slate-500 mt-2 text-sm sm:text-base">Đơn giản, tốc độ, cắt bỏ 100% các tính năng rườm rà</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 hover:shadow-md transition">
-            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4 font-bold">
-                <i class="fa-solid fa-wifi-slash"></i>
-            </div>
-            <h3 class="text-base font-bold text-slate-800 mb-2">Offline 100%</h3>
-            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Dữ liệu lưu ngay trên điện thoại (Room DB). Mất mạng, cúp điện, bán vỉa hè vẫn bấm món và in hóa đơn mượt mà.
-            </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-emerald-300 hover:shadow-md transition">
-            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4 font-bold">
-                <i class="fa-solid fa-qrcode"></i>
-            </div>
-            <h3 class="text-base font-bold text-slate-800 mb-2">VietQR Tự Động</h3>
-            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Tự sinh mã QR Napas 247 chứa đúng số tiền từng đơn hàng. Khách quét là thanh toán ngay, không sợ nhầm lẫn.
-            </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-purple-300 hover:shadow-md transition">
-            <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-4 font-bold">
-                <i class="fa-solid fa-print"></i>
-            </div>
-            <h3 class="text-base font-bold text-slate-800 mb-2">In Bill Bluetooth K58</h3>
-            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Kết nối không dây máy in nhiệt mini khổ 58mm/80mm tiện lợi. Bấm thanh toán là máy tự nhả bill tức thì.
-            </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-amber-300 hover:shadow-md transition">
-            <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-4 font-bold">
-                <i class="fa-solid fa-robot"></i>
-            </div>
-            <h3 class="text-base font-bold text-slate-800 mb-2">AI Thông Báo Thanh Toán</h3>
-            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Tích hợp trợ lý AI thông báo trạng thái thanh toán ngay trong app, hỗ trợ giọng nói thông minh và sao lưu Google Drive an toàn.
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- LIVE POS SIMULATOR -->
-<section id="demo" class="py-16 px-4 bg-white border-y border-slate-200">
-    <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="bg-blue-100 text-blue-700 text-xs font-black px-3.5 py-1 rounded-full uppercase tracking-wider">Trải Nghiệm Trực Quan</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Mô Phỏng Giao Diện App Mobile</h2>
-            <p class="text-slate-500 mt-2 text-sm sm:text-base">Thử bấm chọn bàn, thêm món và xuất mã VietQR Napas chuẩn xác như trên điện thoại.</p>
-        </div>
-
-        <div class="flex flex-col lg:flex-row justify-center items-center gap-10">
-            <!-- Khung điện thoại mô phỏng -->
-            <div class="phone-frame">
-                <!-- Status bar -->
-                <div class="bg-slate-900 text-white text-[11px] font-semibold px-5 pt-3.5 pb-1.5 flex justify-between items-center z-20">
-                    <span>13:45</span>
-                    <div class="flex gap-2 text-[10px]">
-                        <i class="fa-solid fa-wifi"></i>
-                        <i class="fa-solid fa-battery-three-quarters"></i>
+    <section class="py-14 px-4 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-cash-register"></i>
                     </div>
-                </div>
-
-                <!-- Screen 1: Sơ đồ bàn -->
-                <div id="screenTables" class="flex-1 flex flex-col overflow-hidden relative">
-                    <div class="bg-slate-900 p-3 text-white flex justify-between items-center shadow-md">
-                        <span class="font-bold text-base">Sơ Đồ Bàn</span>
-                        <i class="fa-solid fa-bars-staggered text-slate-300"></i>
-                    </div>
-
-                    <button class="bg-orange-600 hover:bg-orange-700 active:scale-95 text-white font-bold text-xs p-2.5 mx-3 mt-3 mb-1.5 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
-                        <i class="fa-solid fa-box-archive"></i> + Đơn Mang Đi
-                    </button>
-
-                    <div class="px-3 py-1.5 flex flex-col gap-1.5 text-xs">
-                        <div class="flex justify-between bg-white border border-slate-200 px-3 py-1.5 rounded-lg font-bold text-slate-700 shadow-2xs">
-                            <span>Khu:</span>
-                            <span class="text-blue-600">Tất cả khu <i class="fa-solid fa-caret-down"></i></span>
-                        </div>
-                        <div class="flex justify-between bg-white border border-slate-200 px-3 py-1.5 rounded-lg font-bold text-slate-700 shadow-2xs">
-                            <span>T.Thái:</span>
-                            <span class="text-blue-600">Tất cả (4) <i class="fa-solid fa-caret-down"></i></span>
-                        </div>
-                    </div>
-
-                    <div class="flex-1 px-3 py-1.5 overflow-y-auto grid grid-cols-2 gap-2.5 content-start">
-                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center cursor-pointer hover:border-amber-400 transition" onclick="openOrderScreen('Bàn 01')">
-                            <div class="font-extrabold text-slate-800 text-sm">Bàn 01</div>
-                            <div class="text-[10px] text-slate-400 mb-1">Khu Chung</div>
-                            <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">CẦN DỌN</span>
-                        </div>
-                        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center cursor-pointer hover:border-sky-400 transition" onclick="openOrderScreen('Bàn 02')">
-                            <div class="font-extrabold text-slate-800 text-sm">Bàn 02</div>
-                            <div class="text-[10px] text-slate-400 mb-1">Khu Chung</div>
-                            <span class="bg-sky-100 text-sky-800 text-[10px] font-bold px-2 py-0.5 rounded-md">GỌI MÓN</span>
-                        </div>
-                        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center cursor-pointer hover:border-rose-400 transition" onclick="openOrderScreen('Bàn 04')">
-                            <div class="font-extrabold text-slate-800 text-sm">Bàn 04</div>
-                            <div class="text-[10px] text-slate-400 mb-1">Khu Chung</div>
-                            <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">CÓ KHÁCH</span>
-                        </div>
-                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center cursor-pointer hover:border-emerald-400 transition" onclick="openOrderScreen('Bàn 05')">
-                            <div class="font-extrabold text-slate-800 text-sm">Bàn 05</div>
-                            <div class="text-[10px] text-slate-400 mb-1">Khu Chung</div>
-                            <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">TRỐNG</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Screen 2: Order chi tiết -->
-                <div id="screenOrder" class="hidden flex-1 flex-col overflow-hidden relative">
-                    <div class="bg-slate-900 p-3 text-white shadow-md">
-                        <div class="flex justify-between items-center mb-2.5">
-                            <div class="flex items-center gap-2 cursor-pointer hover:text-blue-300 transition" onclick="backToTableScreen()">
-                                <i class="fa-solid fa-arrow-left"></i>
-                                <span class="font-bold text-sm" id="currentOrderTableTitle">Order - Bàn 04</span>
-                            </div>
-                            <i class="fa-solid fa-ellipsis-vertical text-slate-400"></i>
-                        </div>
-                        <button class="w-full h-9 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition" onclick="openMenuSheet()">
-                            <i class="fa-solid fa-plus"></i> CHỌN MÓN
-                        </button>
-                    </div>
-
-                    <div class="flex-1 overflow-y-auto p-2.5">
-                        <div class="text-[10px] font-extrabold text-slate-400 tracking-wider mb-2">DANH SÁCH MÓN ĐANG PHỤC VỤ</div>
-                        <div id="orderServingList"></div>
-                    </div>
-
-                    <div class="bg-white border border-slate-200 rounded-xl m-2.5 p-3 flex justify-between items-center shadow-sm">
-                        <div>
-                            <div class="text-[9px] font-extrabold text-slate-400">TỔNG TẠM TÍNH</div>
-                            <div id="totalDisplay" class="text-base font-extrabold text-rose-600">0 đ</div>
-                        </div>
-                        <button class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm transition" onclick="openQrModal()">
-                            THANH TOÁN
-                        </button>
-                    </div>
-
-                    <!-- Sheet Chọn món -->
-                    <div id="menuSheet" class="menu-sheet">
-                        <div class="p-3 bg-slate-900 text-white flex justify-between items-center shadow-md">
-                            <span class="font-bold text-xs flex items-center gap-1.5"><i class="fa-solid fa-utensils"></i> Thực Đơn Món Ăn</span>
-                            <button onclick="closeMenuSheet()" class="text-slate-300 hover:text-white p-1"><i class="fa-solid fa-xmark text-base"></i></button>
-                        </div>
-                        <div class="flex gap-2 p-2 bg-slate-100 border-b border-slate-200 overflow-x-auto text-xs">
-                            <span class="cat-chip active px-3 py-1 bg-white border border-slate-200 rounded-full font-bold cursor-pointer whitespace-nowrap" onclick="filterCat('ALL', this)">Tất cả</span>
-                            <span class="cat-chip px-3 py-1 bg-white border border-slate-200 rounded-full font-bold cursor-pointer whitespace-nowrap" onclick="filterCat('SEAFOOD', this)">Hải Sản</span>
-                            <span class="cat-chip px-3 py-1 bg-white border border-slate-200 rounded-full font-bold cursor-pointer whitespace-nowrap" onclick="filterCat('BEER', this)">Món Bia</span>
-                        </div>
-                        <div class="flex-1 p-2.5 overflow-y-auto grid grid-cols-2 gap-2 bg-slate-50" id="productsGrid"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Khối thông tin QR bên cạnh mô phỏng -->
-            <div class="max-w-md space-y-4">
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
-                    <h3 class="text-lg font-black text-slate-900 flex items-center gap-2 mb-2">
-                        <i class="fa-solid fa-qrcode text-blue-600"></i> VietQR Động Napas 247
-                    </h3>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
-                        Mã QR được khởi tạo tự động, chứa chính xác số tiền cần thanh toán theo từng đơn hàng. Khách chỉ cần quét app ngân hàng là khớp tiền 100%.
+                    <h2 class="text-xl font-extrabold text-slate-900 mb-2">FacePos — Bán Hàng In Bill</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        App bán hàng offline 100%, in bill Bluetooth K58/K80, tạo mã VietQR tự động, chấm công và sao lưu Google Drive.
                     </p>
-                    <ul class="space-y-2.5 text-xs text-slate-700 font-medium">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i> Hỗ trợ mọi ứng dụng ngân hàng & ví điện tử</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i> Tránh thất thoát, không lo thối nhầm tiền lẻ</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i> In trực tiếp QR lên bill thanh toán 58mm/80mm</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i> Tự động sao lưu dữ liệu lên Google Drive</li>
+                </div>
+                <button onclick="showView('facepos')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-3 rounded-xl transition">
+                    Xem Chi Tiết FacePos
+                </button>
+            </div>
+
+            <div class="bg-white p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-warehouse"></i>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-900 mb-2">Qly Kho</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Theo dõi nhập xuất, tồn kho theo từng lô, số ngày lưu kho, ngày miễn phí và tự động tính phí lưu kho.
+                    </p>
+                </div>
+                <a href="https://kho.hennguyen.com" target="_blank" rel="noopener noreferrer" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm py-3 rounded-xl text-center transition block">
+                    Mở kho.hennguyen.com
+                </a>
+            </div>
+
+            <div class="bg-white p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-900 mb-2">Sơ Đồ Cont</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Quản lý sơ đồ xếp hàng trong container trực quan, hỗ trợ kiểm soát vị trí và số lượng hàng hóa.
+                    </p>
+                </div>
+                <a href="https://sodocont.hennguyen.com" target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm py-3 rounded-xl text-center transition block">
+                    Mở sodocont.hennguyen.com
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ===================================================================== -->
+<!-- 2. TRANG FACEPOS (CHỈ HIỆN KHI BẤM VÀO FACEPOS)                     -->
+<!-- ===================================================================== -->
+<div id="faceposView" class="hidden">
+    <!-- NÚT GHIM NỔI GÓC PHẢI MÀN HÌNH -->
+    <a href="https://play.google.com/store/apps/details?id=com.hennguyen.trumbanhang" target="_blank" rel="noopener noreferrer" class="pinned-tester-btn bg-slate-900 hover:bg-black text-white border border-emerald-500 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-2xl flex items-center gap-2.5 transition">
+        <i class="fa-brands fa-google-play text-emerald-400 text-2xl"></i>
+        <div class="text-left">
+            <div class="text-[9px] text-emerald-400 uppercase tracking-wide font-black">Chính thức trên</div>
+            <div>Google Play Store</div>
+        </div>
+    </a>
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white py-14 sm:py-20 px-4 sm:px-6 text-center shadow-lg relative overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="mb-5">
+                <button onclick="showView('home')" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold px-4 py-2 rounded-full transition">
+                    <i class="fa-solid fa-arrow-left"></i> Quay lại Trang Giới Thiệu Hên Nguyễn
+                </button>
+            </div>
+
+            <!-- BADGE CHÍNH THỨC -->
+            <div class="inline-flex items-center gap-2.5 bg-gradient-to-r from-emerald-500/25 via-teal-500/20 to-blue-500/25 border border-emerald-400/50 backdrop-blur-md px-4 py-2 rounded-full mb-5 shadow-lg">
+                <span class="flex h-2.5 w-2.5 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-extrabold text-emerald-300">
+                    <i class="fa-brands fa-google-play text-emerald-400 mr-1"></i>
+                    Đã chính thức phát hành trên Google Play Store
+                </span>
+            </div>
+            <br class="hidden sm:inline">
+
+            <div class="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 backdrop-blur-md text-blue-200 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-6 shadow-inner">
+                <i class="fa-solid fa-bolt text-yellow-400"></i> FACEPOS — GIẢI PHÁP TÍNH TIỀN OFFLINE 100% TRÊN ĐIỆN THOẠI, IN BILL BLUETOOTH & TẠO MÃ VIETQR SIÊU NHANH
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-5 leading-tight text-white drop-shadow-sm">
+                FACEPOS - BÁN HÀNG IN BILL
+            </h2>
+
+            <p class="text-base sm:text-xl text-slate-200 mb-8 max-w-2xl mx-auto leading-relaxed font-normal">
+                Giải pháp chốt đơn, in bill Bluetooth khổ 58mm hoặc 80mm & tạo mã VietQR tự động siêu tốc.<br class="hidden sm:inline">
+                <span class="block text-sm sm:text-base text-cyan-200 mt-2 font-medium">
+                    ⚡ Tùy biến theo nhu cầu: Tích hợp trọn gói xuất nhập tồn kho & chấm công tự động ngay trên điện thoại.
+                </span>
+                <span class="text-amber-300 font-bold bg-amber-400/10 px-2 py-0.5 rounded border border-amber-300/20 inline-block mt-3">Mua 1 lần dùng trọn đời — Trải nghiệm full tính năng 21 ngày miễn phí!</span>
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://play.google.com/store/apps/details?id=com.hennguyen.trumbanhang" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-black py-4 px-8 rounded-2xl shadow-xl shadow-emerald-500/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-google-play text-2xl"></i>
+                    <span>CÀI ĐẶT TRÊN GOOGLE PLAY</span>
+                </a>
+
+                <a href="#chplay-guide" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 active:scale-95 text-white border border-white/20 font-bold py-4 px-8 rounded-2xl backdrop-blur-md transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-down text-lg"></i> Hướng Dẫn Đồng Bộ Dữ Liệu
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION HƯỚNG DẪN CHUYỂN ĐỔI SANG GOOGLE PLAY (KHÔNG MẤT DỮ LIỆU) -->
+    <section id="chplay-guide" class="py-16 px-4 bg-slate-100 border-b border-slate-200 scroll-mt-24">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="bg-blue-100 text-blue-800 text-xs font-black px-3.5 py-1 rounded-full uppercase tracking-wider">
+                    <i class="fa-solid fa-shield-halved text-blue-600 mr-1"></i> An Toàn Dữ Liệu 100%
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-3">3 Bước Nâng Cấp Sang Bản Google Play</h3>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl mx-auto">
+                    Nếu bạn từng cài bản cài đặt thử nghiệm trước đây, hãy làm theo 3 bước đơn giản dưới đây để chuyển sang bản chính thức trên CH Play mà <strong>không lo mất dữ liệu</strong>:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Bước 1 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-blue-300 transition">
+                    <div>
+                        <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white font-black flex items-center justify-center mb-4 text-base shadow-md shadow-blue-500/20">
+                            1
+                        </div>
+                        <h4 class="font-extrabold text-slate-900 text-base mb-2">Sao Lưu Dữ Liệu</h4>
+                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                            Mở app đang dùng ➔ Vào mục <strong>Cài đặt</strong> ➔ Chọn <strong>Sao lưu Google Drive</strong> (hoặc sao lưu nội bộ). Đảm bảo xuất hiện thông báo sao lưu thành công.
+                        </p>
+                    </div>
+                    <div class="w-full bg-blue-50 text-blue-700 font-bold text-xs py-2.5 px-3 rounded-xl text-center flex items-center justify-center gap-2 border border-blue-200">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Dữ liệu an toàn trên Drive</span>
+                    </div>
+                </div>
+
+                <!-- Bước 2 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-amber-300 transition">
+                    <div>
+                        <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white font-black flex items-center justify-center mb-4 text-base shadow-md shadow-amber-500/20">
+                            2
+                        </div>
+                        <h4 class="font-extrabold text-slate-900 text-base mb-2">Gỡ Bỏ Bản Cũ</h4>
+                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                            Nhấn giữ biểu tượng app trên màn hình điện thoại ➔ Chọn <strong>Gỡ cài đặt</strong> để tránh tình trạng xung đột cập nhật gói giữa phiên bản cũ và mới.
+                        </p>
+                    </div>
+                    <div class="w-full bg-amber-50 text-amber-800 font-bold text-xs py-2.5 px-3 rounded-xl text-center flex items-center justify-center gap-2 border border-amber-200">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Xóa bản cài đặt cũ</span>
+                    </div>
+                </div>
+
+                <!-- Bước 3 -->
+                <div class="bg-white p-6 rounded-3xl border-2 border-emerald-500 shadow-lg flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase">
+                        CH PLAY CHÍNH THỨC
+                    </div>
+                    <div>
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white font-black flex items-center justify-center mb-4 text-base shadow-md shadow-emerald-500/20">
+                            3
+                        </div>
+                        <h4 class="font-extrabold text-slate-900 text-base mb-2">Cài Từ CH Play & Phục Hồi</h4>
+                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                            Bấm nút bên dưới để tải bản chính thức từ Google Play. Mở app mới ➔ Vào <strong>Cài đặt</strong> ➔ Chọn <strong>Khôi phục dữ liệu</strong> để nhận lại toàn bộ danh mục và hóa đơn.
+                        </p>
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=com.hennguyen.trumbanhang" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl text-center flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition">
+                        <i class="fa-brands fa-google-play"></i>
+                        <span>Cài Đặt Trên Google Play</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl flex items-start gap-3 text-emerald-900 text-xs sm:text-sm">
+                <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5 shrink-0"></i>
+                <div>
+                    <strong>Lợi ích khi cài từ Google Play:</strong> Từ nay về sau, các tính năng mới và các bản vá sẽ được hệ thống Google Play tự động cập nhật mượt mà, bảo mật cao nhất và tương thích hoàn hảo với mọi dòng máy Android.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TÍNH NĂNG NỔI BẬT -->
+    <section id="features" class="py-16 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Tại sao nên chọn FacePos - Bán Hàng In Bill?</h3>
+            <p class="text-slate-500 mt-2 text-sm sm:text-base">Đơn giản, tốc độ, cắt bỏ 100% các tính năng rườm rà</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4 font-bold">
+                    <i class="fa-solid fa-wifi-slash"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-800 mb-2">Offline 100%</h4>
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Dữ liệu lưu ngay trên điện thoại (Room DB). Mất mạng, cúp điện, bán vỉa hè vẫn bấm món và in hóa đơn mượt mà.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-emerald-300 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4 font-bold">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-800 mb-2">VietQR Tự Động</h4>
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Tự sinh mã QR Napas 247 chứa đúng số tiền từng đơn hàng. Khách quét là thanh toán ngay, không sợ nhầm lẫn.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-purple-300 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-4 font-bold">
+                    <i class="fa-solid fa-print"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-800 mb-2">In Bill Bluetooth K58</h4>
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Kết nối không dây máy in nhiệt mini khổ 58mm/80mm tiện lợi. Bấm thanh toán là máy tự nhả bill tức thì.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-amber-300 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-4 font-bold">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <h4 class="text-base font-bold text-slate-800 mb-2">AI Thông Báo Thanh Toán</h4>
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    Tích hợp trợ lý AI thông báo trạng thái thanh toán ngay trong app, hỗ trợ giọng nói thông minh và sao lưu Google Drive an toàn.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE POS SIMULATOR -->
+    <section id="demo" class="py-16 px-4 bg-white border-y border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="bg-blue-100 text-blue-700 text-xs font-black px-3.5 py-1 rounded-full uppercase tracking-wider">Trải Nghiệm Trực Quan</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Mô Phỏng Giao Diện App Mobile</h3>
+                <p class="text-slate-500 mt-2 text-sm sm:text-base">Thử bấm chọn bàn, thêm món và xuất mã VietQR Napas chuẩn xác như trên điện thoại.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row justify-center items-center gap-10">
+                <!-- Khung điện thoại mô phỏng -->
+                <div class="phone-frame">
+                    <div class="bg-slate-900 text-white text-[11px] font-semibold px-5 pt-3.5 pb-1.5 flex justify-between items-center z-20">
+                        <span>13:45</span>
+                        <div class="flex gap-2 text-[10px]">
+                            <i class="fa-solid fa-wifi"></i>
+                            <i class="fa-solid fa-battery-three-quarters"></i>
+                        </div>
+                    </div>
+
+                    <!-- Screen 1: Sơ đồ bàn -->
+                    <div id="screenTables" class="flex-1 flex flex-col overflow-hidden relative">
+                        <div class="bg-slate-900 p-3 text-white flex justify-between items-center shadow-md">
+                            <span class="font-bold text-base">Sơ Đồ Bàn</span>
+                            <i class="fa-solid fa-bars-staggered text-slate-300"></i>
+                        </div>
+
+                        <button class="bg-orange-600 hover:bg-orange-700 active:scale-95 text-white font-bold text-xs p-2.5 mx-3 mt-3 mb-1.5 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-box-archive"></i> + Đơn Mang Đi
+                        </button>
+
+                        <div class="px-3 py-1.5 flex flex-col gap-1.5 text-xs">
+                            <div class="flex justify-between bg-white border border-slate-200 px-3 py-1.5 rounded-lg font-bold text-slate-700 shadow-2xs">
+                                <span>Khu:</span>
+                                <span class="text-blue-600">Tất cả khu <i class="fa-solid fa-caret-down"></i></span>
+                            </div>
+                            <div class="flex justify-between bg-white border border-slate-200 px-3 py-1.5 rounded-lg font-bold text-slate-700 shadow-2xs">
+                                <span>T.Thái:</span>
+                                <span class="text-blue-600">Tất cả (4) <i class="fa-solid fa-caret-down"></i></span>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 px-3 py-1.5 overflow-y-auto grid grid-cols-2 gap-2.5 content-start">
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center cursor-pointer hover:border-amber-400 transition" onclick="openOrderScreen('Bàn 01')">
+                                <div class="font-extrabold text-slate-800 text-sm">Bàn 01</div>
+                                <div class="text-[10px] text-slate-400 mb-1">Khu Chung</div>
+                                <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">CẦN DỌN</span>
+                            </div>
+                            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-center cursor-pointer hover:border-sky-400 transition" onclick="openOrderScreen('Bàn 02')">
+                                <div class="font-extrabold text-slate-800 text-sm">Bàn 02</div>
+                                <div class="text-[10px] text-slate-400 mb-1">Khu Chung</div>
+                                <span class="bg-sky-100 text-sky-800 text-[10px] font-bold px-2 py-0.5 rounded-md">GỌI MÓN</span>
+                            </div>
+                            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center cursor-pointer hover:border-rose-400 transition" onclick="openOrderScreen('Bàn 04')">
+                                <div class="font-extrabold text-slate-800 text-sm">Bàn 04</div>
+                                <div class="text-[10px] text-slate-400 mb-1">Khu Chung</div>
+                                <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">CÓ KHÁCH</span>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center cursor-pointer hover:border-emerald-400 transition" onclick="openOrderScreen('Bàn 05')">
+                                <div class="font-extrabold text-slate-800 text-sm">Bàn 05</div>
+                                <div class="text-[10px] text-slate-400 mb-1">Khu Chung</div>
+                                <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">TRỐNG</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screen 2: Order chi tiết -->
+                    <div id="screenOrder" class="hidden flex-1 flex-col overflow-hidden relative">
+                        <div class="bg-slate-900 p-3 text-white shadow-md">
+                            <div class="flex justify-between items-center mb-2.5">
+                                <div class="flex items-center gap-2 cursor-pointer hover:text-blue-300 transition" onclick="backToTableScreen()">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                    <span class="font-bold text-sm" id="currentOrderTableTitle">Order - Bàn 04</span>
+                                </div>
+                                <i class="fa-solid fa-ellipsis-vertical text-slate-400"></i>
+                            </div>
+                            <button class="w-full h-9 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition" onclick="openMenuSheet()">
+                                <i class="fa-solid fa-plus"></i> CHỌN MÓN
+                            </button>
+                        </div>
+
+                        <div class="flex-1 overflow-y-auto p-2.5">
+                            <div class="text-[10px] font-extrabold text-slate-400 tracking-wider mb-2">DANH SÁCH MÓN ĐANG PHỤC VỤ</div>
+                            <div id="orderServingList"></div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl m-2.5 p-3 flex justify-between items-center shadow-sm">
+                            <div>
+                                <div class="text-[9px] font-extrabold text-slate-400">TỔNG TẠM TÍNH</div>
+                                <div id="totalDisplay" class="text-base font-extrabold text-rose-600">0 đ</div>
+                            </div>
+                            <button class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm transition" onclick="openQrModal()">
+                                THANH TOÁN
+                            </button>
+                        </div>
+
+                        <!-- Sheet Chọn món -->
+                        <div id="menuSheet" class="menu-sheet">
+                            <div class="p-3 bg-slate-900 text-white flex justify-between items-center shadow-md">
+                                <span class="font-bold text-xs flex items-center gap-1.5"><i class="fa-solid fa-utensils"></i> Thực Đơn Món Ăn</span>
+                                <button onclick="closeMenuSheet()" class="text-slate-300 hover:text-white p-1"><i class="fa-solid fa-xmark text-base"></i></button>
+                            </div>
+                            <div class="flex gap-2 p-2 bg-slate-100 border-b border-slate-200 overflow-x-auto text-xs">
+                                <span class="cat-chip active px-3 py-1 bg-white border border-slate-200 rounded-full font-bold cursor-pointer whitespace-nowrap" onclick="filterCat('ALL', this)">Tất cả</span>
+                                <span class="cat-chip px-3 py-1 bg-white border border-slate-200 rounded-full font-bold cursor-pointer whitespace-nowrap" onclick="filterCat('SEAFOOD', this)">Hải Sản</span>
+                                <span class="cat-chip px-3 py-1 bg-white border border-slate-200 rounded-full font-bold cursor-pointer whitespace-nowrap" onclick="filterCat('BEER', this)">Món Bia</span>
+                            </div>
+                            <div class="flex-1 p-2.5 overflow-y-auto grid grid-cols-2 gap-2 bg-slate-50" id="productsGrid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khối thông tin QR bên cạnh mô phỏng -->
+                <div class="max-w-md space-y-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <h4 class="text-lg font-black text-slate-900 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-qrcode text-blue-600"></i> VietQR Động Napas 247
+                        </h4>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Mã QR được khởi tạo tự động, chứa chính xác số tiền cần thanh toán theo từng đơn hàng. Khách chỉ cần quét app ngân hàng là khớp tiền 100%.
+                        </p>
+                        <ul class="space-y-2.5 text-xs text-slate-700 font-medium">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i> Hỗ trợ mọi ứng dụng ngân hàng & ví điện tử</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i> Tránh thất thoát, không lo thối nhầm tiền lẻ</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i> In trực tiếp QR lên bill thanh toán 58mm/80mm</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i> Tự động sao lưu dữ liệu lên Google Drive</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO DEMO THỰC TẾ -->
+    <section id="videos" class="py-16 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Video Hướng Dẫn Thao Tác</h3>
+            <p class="text-slate-500 mt-2 text-sm sm:text-base">Xem cận cảnh luồng chọn bàn, gọi món và quản lý thực đơn ngay trên màn hình</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12 justify-items-center">
+            <div class="w-full flex flex-col items-center">
+                <h4 class="font-extrabold text-slate-800 text-sm sm:text-base flex items-center gap-2 mb-3">
+                    <i class="fa-solid fa-play-circle text-blue-600"></i> Video 1: Luồng Chọn Bàn & In Hóa Đơn
+                </h4>
+                <div class="video-phone-frame overflow-hidden rounded-2xl shadow-lg border border-slate-200">
+                    <iframe
+                        src="https://www.youtube.com/embed/6UCutGaS1z4?rel=0&modestbranding=1"
+                        title="Luồng Chọn Bàn & In Hóa Đơn"
+                        class="w-full h-full border-none"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="w-full flex flex-col items-center">
+                <h4 class="font-extrabold text-slate-800 text-sm sm:text-base flex items-center gap-2 mb-3">
+                    <i class="fa-solid fa-pen-to-square text-blue-600"></i> Video 2: Thêm & Chỉnh Sửa Menu Món Ăn
+                </h4>
+                <div class="video-phone-frame overflow-hidden rounded-2xl shadow-lg border border-slate-200">
+                    <iframe
+                        src="https://www.youtube.com/embed/6UCutGaS1z4?rel=0&modestbranding=1"
+                        title="Thêm & Chỉnh Sửa Menu Món Ăn"
+                        class="w-full h-full border-none"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full max-w-4xl mx-auto flex flex-col items-center mb-16 px-4">
+            <h4 class="font-extrabold text-slate-800 text-base sm:text-lg flex items-center gap-2 mb-4">
+                <i class="fa-solid fa-desktop text-blue-600"></i> Video 3: Giới Thiệu Tổng Quan & Vận Hành Thực Tế
+            </h4>
+            <div class="w-full aspect-video overflow-hidden rounded-2xl shadow-xl border border-slate-200 bg-black">
+                <iframe
+                    src="https://www.youtube.com/embed/JlRYgnW0olA?rel=0&modestbranding=1"
+                    title="Video Giới Thiệu Tổng Quan"
+                    class="w-full h-full border-none"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Gallery 12 Ảnh Chuẩn Lưới 3x3 -->
+        <div class="text-center mb-8">
+            <h4 class="text-xl font-bold text-slate-900">Giao Diện Màn Hình Ứng Dụng</h4>
+            <p class="text-slate-500 text-xs mt-1">Bấm vào từng ảnh để phóng to chi tiết</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-16 justify-items-center">
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1a3N52Ye7U-HZnVra0TUTYJaxWmv5i77S')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">1. Cài Đặt</span>
+                    <img src="https://lh3.googleusercontent.com/d/1a3N52Ye7U-HZnVra0TUTYJaxWmv5i77S" alt="Thiết lập cửa hàng" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Thiết Lập Cửa Hàng 1</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Cấu hình máy in Bluetooth khổ K58 hoăc K80, thông tin quán và tài khoản nhận VietQR Napas.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1twPy8umJkSLEBceAZutHd04d6hcUQlme')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">2. Cài Đặt</span>
+                    <img src="https://lh3.googleusercontent.com/d/1twPy8umJkSLEBceAZutHd04d6hcUQlme" alt="Thiết lập cửa hàng" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Thiết Lập Cửa Hàng 2</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Cấu hình máy in Bluetooth khổ K58 hoăc K80, thông tin quán và tài khoản nhận VietQR Napas.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1gGn-yc_eBL3TP2uvJg80Co_k4NY_v2bJ')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">2. Sơ Đồ Bàn</span>
+                    <img src="https://lh3.googleusercontent.com/d/1gGn-yc_eBL3TP2uvJg80Co_k4NY_v2bJ" alt="Sơ đồ bàn phục vụ" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Quản Lý Sơ Đồ Bàn 2</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Theo dõi trực quan bàn trống, bàn đang chọn món, có khách và cần dọn dẹp.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1uVxphObKjtEyQvYcjG2yJp3bwNyD4cRC')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">3. Gọi Món</span>
+                    <img src="https://lh3.googleusercontent.com/d/1uVxphObKjtEyQvYcjG2yJp3bwNyD4cRC" alt="Order chi tiết bàn" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Màn Hình Order</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Hiển thị danh sách món đang phục vụ, tổng tạm tính và nút thao tác nhanh.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/19xrCEJUZMpQmJEc_mOgG0L1R3_xOyplL')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">4. Thực Đơn</span>
+                    <img src="https://lh3.googleusercontent.com/d/19xrCEJUZMpQmJEc_mOgG0L1R3_xOyplL" alt="Thực đơn chọn món" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Thực Đơn Phân Loại</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Chạm nhẹ thêm món vào bàn. Nhấn giữ món để sửa tên, cập nhật giá và đổi ảnh đại diện.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1ytJ99z_aHmv9EH4wySgPPkZ5p05Lu08E')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">5. Thanh Toán</span>
+                    <img src="https://lh3.googleusercontent.com/d/1ytJ99z_aHmv9EH4wySgPPkZ5p05Lu08E" alt="Sau khi bấm thanh toán" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Xác Nhận Hóa Đơn</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Lựa chọn thanh toán Tiền mặt hoặc VietQR, hệ thống chuẩn bị sẵn lệnh in bill tức thì.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/140NX1RYAxTeBm1b_NX6_X_N8lJjeoH25')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">6. VietQR Động</span>
+                    <img src="https://lh3.googleusercontent.com/d/140NX1RYAxTeBm1b_NX6_X_N8lJjeoH25" alt="Mã VietQR Napas" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Mã QR Thanh Toán</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Mã Napas 247 nhúng tự động số tiền và nội dung, quét chuyển tiền không cần gõ số.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/15X_2cmFjN3L5ASmJYZT9dOektIc1BWY-')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">7. Hóa Đơn Tạm</span>
+                    <img src="https://lh3.googleusercontent.com/d/15X_2cmFjN3L5ASmJYZT9dOektIc1BWY-" alt="Hóa đơn lưu trong máy" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Lưu Hóa Đơn Dạng Ảnh</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Tự động kết xuất và lưu bill dạng hình ảnh vào bộ nhớ máy để tiện kiểm tra, đối soát.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1ZaW5MSUWvJ3E-Ml2AwwQN6pTUSFUg1mZ')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">8. Đồng Bộ Drive</span>
+                    <img src="https://lh3.googleusercontent.com/d/1ZaW5MSUWvJ3E-Ml2AwwQN6pTUSFUg1mZ" alt="Sao lưu Google Drive" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Sao Lưu & Khôi Phục</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Đồng bộ dữ liệu an toàn lên Google Drive. Đổi máy hay mất máy đều tải lại dữ liệu trong 3 giây.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/16vF2h6PR1qJhJyh7pqp1AYrujLkwbp0u')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">9. Lịch Sử & Doanh Thu</span>
+                    <img src="https://lh3.googleusercontent.com/d/16vF2h6PR1qJhJyh7pqp1AYrujLkwbp0u" alt="Quản lý lịch sử hóa đơn" loading="lazy">
+                </div>   
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Lịch Sử & Doanh Thu</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Tra cứu chi tiết các đơn đã bán trong ngày, tổng hợp doanh thu tiền mặt và chuyển khoản dễ dàng.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/11fGGTrFUdf5s-G-rPQjT5gJqKXtc5BJK')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">10. Dashboard</span>
+                    <img src="https://lh3.googleusercontent.com/d/11fGGTrFUdf5s-G-rPQjT5gJqKXtc5BJK" alt="Dashboard" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Màn hình thu ngân</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Nơi tiếp nhận và xử lý các giao dịch bán hàng trong đó có nút chọn chấm công tiện lợi.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1fSB8qpxezwDbD-bVuJ_6gyVHv4DdKtp3')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">11. Chấm Công Tự Động</span>
+                    <img src="https://lh3.googleusercontent.com/d/1fSB8qpxezwDbD-bVuJ_6gyVHv4DdKtp3" alt="Màn hình chấm công" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">Màn hình chấm công tự động</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">Chấm công tự động khi nhân viên nhập mã hoặc quét mã QR tại điểm bán hàng, chính xác tự động không phí và phần mềm tự tính tổng giờ và lương ngày và lương cuối tháng, không tốn công thao tác trên excel, in ra pdf trong chưa tới 1s.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
+                <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1SNdBgastY_Flgd1wJ2zA5-EosvoDZSkI')">
+                    <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">12. In Bill Bluetooth</span>
+                    <img src="https://lh3.googleusercontent.com/d/1SNdBgastY_Flgd1wJ2zA5-EosvoDZSkI" alt="In bill bluetooth" loading="lazy">
+                </div>
+                <div class="p-5 border-t border-slate-200 flex-1 bg-white">
+                    <h5 class="font-extrabold text-slate-900 text-sm mb-1.5">In bill bluetooth đơn giản</h5>
+                    <p class="text-slate-500 text-xs leading-relaxed">In bill bằng bluetooth đơn giản, nhanh chóng và tiện lợi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BẢNG SO SÁNH -->
+    <section class="bg-slate-100 py-16 px-4">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-6 bg-slate-900 text-white text-center">
+                <h3 class="text-xl font-bold">So sánh với các giải pháp khác</h3>
+            </div>
+            <div class="divide-y divide-slate-200 text-sm sm:text-base">
+                <div class="grid grid-cols-2 p-4 font-bold bg-slate-50">
+                    <div class="text-slate-700">Phần mềm thuê bao lớn</div>
+                    <div class="text-blue-600">FacePos - Bán Hàng In Bill</div>
+                </div>
+                <div class="grid grid-cols-2 p-4">
+                    <div class="text-slate-500">Phí duy trì 1.5tr - 3tr / năm</div>
+                    <div class="font-semibold text-emerald-600">Mua 1 lần dùng trọn đời</div>
+                </div>
+                <div class="grid grid-cols-2 p-4">
+                    <div class="text-slate-500">Mất mạng là ngưng bán</div>
+                    <div class="font-semibold text-emerald-600">Offline 100%, không cần mạng</div>
+                </div>
+                <div class="grid grid-cols-2 p-4">
+                    <div class="text-slate-500">Dữ liệu phụ thuộc máy chủ bên thứ ba</div>
+                    <div class="font-semibold text-emerald-600">Tự động sao lưu Google Drive cá nhân</div>
+                </div>
+                <div class="grid grid-cols-2 p-4">
+                    <div class="text-slate-500">Nhiều tính năng thừa, phức tạp</div>
+                    <div class="font-semibold text-emerald-600">Siêu gọn: Chọn món ➔ QR ➔ In Bill</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BẢNG GIÁ BẢN QUYỀN -->
+    <section id="pricing" class="py-16 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Bảng Giá Mua Bản Quyền</h3>
+            <p class="text-slate-500 mt-2">Dùng thử 21 ngày miễn phí trên Google Play — Hài lòng mới kích hoạt</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            <!-- Gói 1: Key App -->
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-between hover:border-blue-300 transition">
+                <div>
+                    <h4 class="text-xl font-extrabold text-slate-800">Key Bản Quyền Vĩnh Viễn</h4>
+                    <p class="text-slate-500 text-sm mt-1">Dành cho bạn đã có sẵn máy in hoặc chỉ cần quét QR</p>
+                    <div class="my-6">
+                        <span class="text-4xl font-black text-blue-600">999.000đ</span>
+                        <span class="text-slate-400 text-sm"> / vĩnh viễn</span>
+                    </div>
+                    <ul class="space-y-3.5 text-sm text-slate-600 mb-8">
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Kích hoạt bản quyền trọn đời theo máy</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Không giới hạn số lượng món & đơn hàng</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Tự sinh mã VietQR Napas 247 chính xác số tiền</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Chấm công tự động, tính lương & xuất PDF ma trận</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Tích hợp sao lưu Google Drive an toàn</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Hỗ trợ cài đặt từ xa qua Zalo/UltraView</li>
                     </ul>
                 </div>
+                <a href="#payment" onclick="selectPlan(999000, 'KEY')" class="w-full text-center bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-bold py-4 rounded-xl transition-all block shadow-md">
+                    Mua Key Bản Quyền
+                </a>
             </div>
-        </div>
-    </div>
-</section>
 
-<!-- VIDEO DEMO THỰC TẾ -->
-<section id="videos" class="py-16 px-4 max-w-5xl mx-auto">
-    <div class="text-center mb-12">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Video Hướng Dẫn Thao Tác</h2>
-        <p class="text-slate-500 mt-2 text-sm sm:text-base">Xem cận cảnh luồng chọn bàn, gọi món và quản lý thực đơn ngay trên màn hình</p>
-    </div>
-
-    <!-- 2 Khung Video Dọc Chuẩn Khung Điện Thoại -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12 justify-items-center">
-        <div class="w-full flex flex-col items-center">
-            <h3 class="font-extrabold text-slate-800 text-sm sm:text-base flex items-center gap-2 mb-3">
-                <i class="fa-solid fa-play-circle text-blue-600"></i> Video 1: Luồng Chọn Bàn & In Hóa Đơn
-            </h3>
-            <div class="video-phone-frame overflow-hidden rounded-2xl shadow-lg border border-slate-200">
-                <iframe 
-                    src="https://www.youtube.com/embed/6UCutGaS1z4?rel=0&modestbranding=1"  
-                    title="Luồng Chọn Bàn & In Hóa Đơn" 
-                    class="w-full h-full border-none"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-            </div>
-        </div>
-
-        <div class="w-full flex flex-col items-center">
-            <h3 class="font-extrabold text-slate-800 text-sm sm:text-base flex items-center gap-2 mb-3">
-                <i class="fa-solid fa-pen-to-square text-blue-600"></i> Video 2: Thêm & Chỉnh Sửa Menu Món Ăn
-            </h3>
-            <div class="video-phone-frame overflow-hidden rounded-2xl shadow-lg border border-slate-200">
-                <iframe 
-                    src="https://www.youtube.com/embed/6UCutGaS1z4?rel=0&modestbranding=1" 
-                    title="Thêm & Chỉnh Sửa Menu Món Ăn" 
-                    class="w-full h-full border-none"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-            </div>
-        </div>
-    </div>
-
-    <!-- Video To 3: Video ngang tỷ lệ 16:9 quay từ Laptop -->
-    <div class="w-full max-w-4xl mx-auto flex flex-col items-center mb-16 px-4">
-        <h3 class="font-extrabold text-slate-800 text-base sm:text-lg flex items-center gap-2 mb-4">
-            <i class="fa-solid fa-desktop text-blue-600"></i> Video 3: Giới Thiệu Tổng Quan & Vận Hành Thực Tế
-        </h3>
-        <div class="w-full aspect-video overflow-hidden rounded-2xl shadow-xl border border-slate-200 bg-black">
-            <iframe 
-                src="https://www.youtube.com/embed/JlRYgnW0olA?rel=0&modestbranding=1" 
-                title="Video Giới Thiệu Tổng Quan" 
-                class="w-full h-full border-none"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
-            </iframe>
-        </div>
-    </div>
-
-    <!-- Gallery 12 Ảnh Chuẩn Lưới 3x3 -->
-    <div class="text-center mb-8">
-        <h3 class="text-xl font-bold text-slate-900">Giao Diện Màn Hình Ứng Dụng</h3>
-        <p class="text-slate-500 text-xs mt-1">Bấm vào từng ảnh để phóng to chi tiết</p>
-    </div>
-    
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-16 justify-items-center">
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1a3N52Ye7U-HZnVra0TUTYJaxWmv5i77S')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">1. Cài Đặt</span>
-                <img src="https://lh3.googleusercontent.com/d/1a3N52Ye7U-HZnVra0TUTYJaxWmv5i77S" alt="Thiết lập cửa hàng" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Thiết Lập Cửa Hàng 1</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Cấu hình máy in Bluetooth khổ K58 hoăc K80, thông tin quán và tài khoản nhận VietQR Napas.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1twPy8umJkSLEBceAZutHd04d6hcUQlme')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">2. Cài Đặt</span>
-                <img src="https://lh3.googleusercontent.com/d/1twPy8umJkSLEBceAZutHd04d6hcUQlme" alt="Thiết lập cửa hàng" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Thiết Lập Cửa Hàng 2</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Cấu hình máy in Bluetooth khổ K58 hoăc K80, thông tin quán và tài khoản nhận VietQR Napas.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1gGn-yc_eBL3TP2uvJg80Co_k4NY_v2bJ')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">2. Sơ Đồ Bàn</span>
-                <img src="https://lh3.googleusercontent.com/d/1gGn-yc_eBL3TP2uvJg80Co_k4NY_v2bJ" alt="Sơ đồ bàn phục vụ" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Quản Lý Sơ Đồ Bàn 2</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Theo dõi trực quan bàn trống, bàn đang chọn món, có khách và cần dọn dẹp.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1uVxphObKjtEyQvYcjG2yJp3bwNyD4cRC')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">3. Gọi Món</span>
-                <img src="https://lh3.googleusercontent.com/d/1uVxphObKjtEyQvYcjG2yJp3bwNyD4cRC" alt="Order chi tiết bàn" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Màn Hình Order</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Hiển thị danh sách món đang phục vụ, tổng tạm tính và nút thao tác nhanh.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/19xrCEJUZMpQmJEc_mOgG0L1R3_xOyplL')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">4. Thực Đơn</span>
-                <img src="https://lh3.googleusercontent.com/d/19xrCEJUZMpQmJEc_mOgG0L1R3_xOyplL" alt="Thực đơn chọn món" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Thực Đơn Phân Loại</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Chạm nhẹ thêm món vào bàn. Nhấn giữ món để sửa tên, cập nhật giá và đổi ảnh đại diện.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1ytJ99z_aHmv9EH4wySgPPkZ5p05Lu08E')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">5. Thanh Toán</span>
-                <img src="https://lh3.googleusercontent.com/d/1ytJ99z_aHmv9EH4wySgPPkZ5p05Lu08E" alt="Sau khi bấm thanh toán" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Xác Nhận Hóa Đơn</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Lựa chọn thanh toán Tiền mặt hoặc VietQR, hệ thống chuẩn bị sẵn lệnh in bill tức thì.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/140NX1RYAxTeBm1b_NX6_X_N8lJjeoH25')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">6. VietQR Động</span>
-                <img src="https://lh3.googleusercontent.com/d/140NX1RYAxTeBm1b_NX6_X_N8lJjeoH25" alt="Mã VietQR Napas" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Mã QR Thanh Toán</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Mã Napas 247 nhúng tự động số tiền và nội dung, quét chuyển tiền không cần gõ số.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/15X_2cmFjN3L5ASmJYZT9dOektIc1BWY-')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">7. Hóa Đơn Tạm</span>
-                <img src="https://lh3.googleusercontent.com/d/15X_2cmFjN3L5ASmJYZT9dOektIc1BWY-" alt="Hóa đơn lưu trong máy" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Lưu Hóa Đơn Dạng Ảnh</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Tự động kết xuất và lưu bill dạng hình ảnh vào bộ nhớ máy để tiện kiểm tra, đối soát.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1ZaW5MSUWvJ3E-Ml2AwwQN6pTUSFUg1mZ')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">8. Đồng Bộ Drive</span>
-                <img src="https://lh3.googleusercontent.com/d/1ZaW5MSUWvJ3E-Ml2AwwQN6pTUSFUg1mZ" alt="Sao lưu Google Drive" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Sao Lưu & Khôi Phục</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Đồng bộ dữ liệu an toàn lên Google Drive. Đổi máy hay mất máy đều tải lại dữ liệu trong 3 giây.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/16vF2h6PR1qJhJyh7pqp1AYrujLkwbp0u')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">9. Lịch Sử & Doanh Thu</span>
-                <img src="https://lh3.googleusercontent.com/d/16vF2h6PR1qJhJyh7pqp1AYrujLkwbp0u" alt="Quản lý lịch sử hóa đơn" loading="lazy">
-            </div>   
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Lịch Sử & Doanh Thu</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Tra cứu chi tiết các đơn đã bán trong ngày, tổng hợp doanh thu tiền mặt và chuyển khoản dễ dàng.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/11fGGTrFUdf5s-G-rPQjT5gJqKXtc5BJK')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">10. Dashboard</span>
-                <img src="https://lh3.googleusercontent.com/d/11fGGTrFUdf5s-G-rPQjT5gJqKXtc5BJK" alt="Dashboard" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Màn hình thu ngân</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Nơi tiếp nhận và xử lý các giao dịch bán hàng trong đó có nút chọn chấm công tiện lợi.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1fSB8qpxezwDbD-bVuJ_6gyVHv4DdKtp3')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">11. Chấm Công Tự Động</span>
-                <img src="https://lh3.googleusercontent.com/d/1fSB8qpxezwDbD-bVuJ_6gyVHv4DdKtp3" alt="Màn hình chấm công" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Màn hình chấm công tự động</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">Chấm công tự động khi nhân viên nhập mã hoặc quét mã QR tại điểm bán hàng, chính xác tự động không phí và phần mềm tự tính tổng giờ và lương ngày và lương cuối tháng, không tốn công thao tác trên excel, in ra pdf trong chưa tới 1s.</p>
-            </div>
-        </div>
-
-        <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col shadow-sm">
-            <div class="card-img-mockup cursor-pointer" onclick="openLightbox('https://lh3.googleusercontent.com/d/1SNdBgastY_Flgd1wJ2zA5-EosvoDZSkI')">
-                <span class="absolute top-3 left-3 bg-slate-900/85 text-white px-3 py-1 rounded-lg text-xs font-extrabold border border-white/20 z-10">12. In Bill Bluetooth</span>
-                <img src="https://lh3.googleusercontent.com/d/1SNdBgastY_Flgd1wJ2zA5-EosvoDZSkI" alt="In bill bluetooth" loading="lazy">
-            </div>
-            <div class="p-5 border-t border-slate-200 flex-1 bg-white">
-                <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">In bill bluetooth đơn giản</h4>
-                <p class="text-slate-500 text-xs leading-relaxed">In bill bằng bluetooth đơn giản, nhanh chóng và tiện lợi.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- BẢNG SO SÁNH -->
-<section class="bg-slate-100 py-16 px-4">
-    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="p-6 bg-slate-900 text-white text-center">
-            <h3 class="text-xl font-bold">So sánh với các giải pháp khác</h3>
-        </div>
-        <div class="divide-y divide-slate-200 text-sm sm:text-base">
-            <div class="grid grid-cols-2 p-4 font-bold bg-slate-50">
-                <div class="text-slate-700">Phần mềm thuê bao lớn</div>
-                <div class="text-blue-600">FacePos - Bán Hàng In Bill</div>
-            </div>
-            <div class="grid grid-cols-2 p-4">
-                <div class="text-slate-500">Phí duy trì 1.5tr - 3tr / năm</div>
-                <div class="font-semibold text-emerald-600">Mua 1 lần dùng trọn đời</div>
-            </div>
-            <div class="grid grid-cols-2 p-4">
-                <div class="text-slate-500">Mất mạng là ngưng bán</div>
-                <div class="font-semibold text-emerald-600">Offline 100%, không cần mạng</div>
-            </div>
-            <div class="grid grid-cols-2 p-4">
-                <div class="text-slate-500">Dữ liệu phụ thuộc máy chủ bên thứ ba</div>
-                <div class="font-semibold text-emerald-600">Tự động sao lưu Google Drive cá nhân</div>
-            </div>
-            <div class="grid grid-cols-2 p-4">
-                <div class="text-slate-500">Nhiều tính năng thừa, phức tạp</div>
-                <div class="font-semibold text-emerald-600">Siêu gọn: Chọn món ➔ QR ➔ In Bill</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- BẢNG GIÁ BẢN QUYỀN -->
-<section id="pricing" class="py-16 px-4 max-w-5xl mx-auto">
-    <div class="text-center mb-12">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Bảng Giá Mua Bản Quyền</h2>
-        <p class="text-slate-500 mt-2">Dùng thử 21 ngày miễn phí trên Google Play — Hài lòng mới kích hoạt</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-        <!-- Gói 1: Key App -->
-        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 flex flex-col justify-between hover:border-blue-300 transition">
-            <div>
-                <h3 class="text-xl font-extrabold text-slate-800">Key Bản Quyền Vĩnh Viễn</h3>
-                <p class="text-slate-500 text-sm mt-1">Dành cho bạn đã có sẵn máy in hoặc chỉ cần quét QR</p>
-                <div class="my-6">
-                    <span class="text-4xl font-black text-blue-600">999.000đ</span>
-                    <span class="text-slate-400 text-sm"> / vĩnh viễn</span>
+            <!-- Gói 2: Combo -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl border-2 border-blue-600 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-blue-600 text-white text-[11px] font-black px-4 py-1.5 rounded-bl-xl tracking-wider uppercase">
+                    TRỌN GÓI TIỆN LỢI
                 </div>
-                <ul class="space-y-3.5 text-sm text-slate-600 mb-8">
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Kích hoạt bản quyền trọn đời theo máy</li>
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Không giới hạn số lượng món & đơn hàng</li>
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Tự sinh mã VietQR Napas 247 chính xác số tiền</li>
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Chấm công tự động, tính lương & xuất PDF ma trận</li>
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Tích hợp sao lưu Google Drive an toàn</li>
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Hỗ trợ cài đặt từ xa qua Zalo/UltraView</li>
-                </ul>
-            </div>
-            <a href="#payment" onclick="selectPlan(999000, 'KEY')" class="w-full text-center bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-bold py-4 rounded-xl transition-all block shadow-md">
-                Mua Key Bản Quyền
-            </a>
-        </div>
-
-        <!-- Gói 2: Combo -->
-        <div class="bg-white p-8 rounded-3xl shadow-xl border-2 border-blue-600 flex flex-col justify-between relative overflow-hidden">
-            <div class="absolute top-0 right-0 bg-blue-600 text-white text-[11px] font-black px-4 py-1.5 rounded-bl-xl tracking-wider uppercase">
-                TRỌN GÓI TIỆN LỢI
-            </div>
-            <div>
-                <h3 class="text-xl font-extrabold text-slate-800">Combo Máy In K58 + App</h3>
-                <p class="text-slate-500 text-sm mt-1">Trọn gói về chỉ việc bật nguồn là bán</p>
-                <div class="my-6">
-                    <span class="text-4xl font-black text-blue-600">1.499.000đ</span>
-                    <span class="text-slate-400 text-sm"> / trọn bộ</span>
+                <div>
+                    <h4 class="text-xl font-extrabold text-slate-800">Combo Máy In K58 + App</h4>
+                    <p class="text-slate-500 text-sm mt-1">Trọn gói về chỉ việc bật nguồn là bán</p>
+                    <div class="my-6">
+                        <span class="text-4xl font-black text-blue-600">1.499.000đ</span>
+                        <span class="text-slate-400 text-sm"> / trọn bộ</span>
+                    </div>
+                    <ul class="space-y-3.5 text-sm text-slate-600 mb-8">
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> <span><strong>01 Máy in nhiệt Bluetooth mini khổ K58</strong> (kèm pin, sạc & giấy in)</span></li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> <span><strong>01 Key App bản quyền</strong> vĩnh viễn</span></li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Cài sẵn tên quán & menu mẫu theo yêu cầu</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Bảo hành máy in 6 tháng (lỗi 1 đổi 1)</li>
+                    </ul>
                 </div>
-                <ul class="space-y-3.5 text-sm text-slate-600 mb-8">
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> <span><strong>01 Máy in nhiệt Bluetooth mini khổ K58</strong> (kèm pin, sạc & giấy in)</span></li>
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> <span><strong>01 Key App bản quyền</strong> vĩnh viễn</span></li>
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Cài sẵn tên quán & menu mẫu theo yêu cầu</li>
-                    <li class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-500 mr-2.5"></i> Bảo hành máy in 6 tháng (lỗi 1 đổi 1)</li>
-                </ul>
-            </div>
-            <a href="#payment" onclick="selectPlan(1499000, 'COMBO')" class="w-full text-center bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold py-4 rounded-xl transition-all block shadow-lg shadow-blue-500/30">
-                Đặt Mua Trọn Gói Combo
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- DOWNLOAD & THANH TOÁN -->
-<section id="download" class="bg-slate-900 text-white py-16 px-4">
-    <div class="max-w-3xl mx-auto text-center" id="payment">
-        <div class="inline-block bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold px-4 py-1 rounded-full mb-3">
-            DÙNG THỬ THẢ GA — HÀI LÒNG MỚI MUA
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold mb-4">Cài Đặt Ngay Trên Google Play</h2>
-        <p class="text-slate-400 mb-8 text-sm sm:text-base max-w-xl mx-auto">
-            Bạn có <strong>21 ngày dùng thử không giới hạn tính năng</strong>. Sau thời gian dùng thử, nếu thấy app đáp ứng tốt nhu cầu, bạn chỉ cần chuyển khoản kích hoạt Key trọn đời một lần duy nhất.
-        </p>
-
-        <div class="flex justify-center items-center mb-10">
-            <a href="https://play.google.com/store/apps/details?id=com.hennguyen.trumbanhang" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-black py-4 px-8 rounded-2xl shadow-xl shadow-emerald-500/30 transition-all text-base sm:text-lg">
-                <i class="fa-brands fa-google-play text-2xl"></i> TẢI NGAY TRÊN GOOGLE PLAY (21 NGÀY)
-            </a>
-        </div>
-
-        <div class="bg-white text-slate-800 p-6 sm:p-8 rounded-3xl max-w-sm mx-auto shadow-2xl">
-            <h4 class="font-extrabold text-slate-900 text-lg mb-1">Thanh Toán Kích Hoạt</h4>
-            <p class="text-xs text-slate-500 mb-4">Chọn gói bạn muốn mua bên dưới:</p>
-
-            <div class="grid grid-cols-2 gap-2 mb-4">
-                <button id="btnPlanKey" onclick="selectPlan(999000, 'KEY')" class="border-2 border-blue-600 bg-blue-50 text-blue-700 font-bold py-2.5 px-1 rounded-xl text-xs transition">
-                    Key App<br><span class="text-sm font-extrabold">999.000đ</span>
-                </button>
-                <button id="btnPlanCombo" onclick="selectPlan(1499000, 'COMBO')" class="border-2 border-slate-200 bg-white text-slate-600 font-bold py-2.5 px-1 rounded-xl text-xs transition hover:border-slate-300">
-                    Combo Máy In<br><span class="text-sm font-extrabold">1.499.000đ</span>
-                </button>
-            </div>
-
-            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 mb-4 inline-block">
-                <img id="mainQrImage" src="https://img.vietqr.io/image/BIDV-6110552461-compact2.png?amount=999000&addInfo=MUA%20KEY%20FACEPOS&accountName=NGUYEN%20VAN%20HEN" alt="VietQR" class="w-56 h-auto mx-auto rounded-lg">
-            </div>
-
-            <div class="text-xs text-left space-y-2 text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                <p><strong>Gói chọn:</strong> <span id="selectedPlanText" class="text-emerald-600 font-bold">Key Bản Quyền (999.000đ)</span></p>
-                <p><strong>Nội dung CK:</strong> <span id="ckContentText" class="text-blue-600 font-bold font-mono">MUA KEY FACEPOS</span></p>
-                <p><strong>Hỗ trợ Zalo:</strong> <span class="font-bold text-slate-800">0942.764.008</span></p>
+                <a href="#payment" onclick="selectPlan(1499000, 'COMBO')" class="w-full text-center bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold py-4 rounded-xl transition-all block shadow-lg shadow-blue-500/30">
+                    Đặt Mua Trọn Gói Combo
+                </a>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <!-- DOWNLOAD & THANH TOÁN -->
+    <section id="download" class="bg-slate-900 text-white py-16 px-4">
+        <div class="max-w-3xl mx-auto text-center" id="payment">
+            <div class="inline-block bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold px-4 py-1 rounded-full mb-3">
+                DÙNG THỬ THẢ GA — HÀI LÒNG MỚI MUA
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold mb-4">Cài Đặt Ngay Trên Google Play</h3>
+            <p class="text-slate-400 mb-8 text-sm sm:text-base max-w-xl mx-auto">
+                Bạn có <strong>21 ngày dùng thử không giới hạn tính năng</strong>. Sau thời gian dùng thử, nếu thấy app đáp ứng tốt nhu cầu, bạn chỉ cần chuyển khoản kích hoạt Key trọn đời một lần duy nhất.
+            </p>
+
+            <div class="flex justify-center items-center mb-10">
+                <a href="https://play.google.com/store/apps/details?id=com.hennguyen.trumbanhang" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-black py-4 px-8 rounded-2xl shadow-xl shadow-emerald-500/30 transition-all text-base sm:text-lg">
+                    <i class="fa-brands fa-google-play text-2xl"></i> TẢI NGAY TRÊN GOOGLE PLAY (21 NGÀY)
+                </a>
+            </div>
+
+            <div class="bg-white text-slate-800 p-6 sm:p-8 rounded-3xl max-w-sm mx-auto shadow-2xl">
+                <h4 class="font-extrabold text-slate-900 text-lg mb-1">Thanh Toán Kích Hoạt</h4>
+                <p class="text-xs text-slate-500 mb-4">Chọn gói bạn muốn mua bên dưới:</p>
+
+                <div class="grid grid-cols-2 gap-2 mb-4">
+                    <button id="btnPlanKey" onclick="selectPlan(999000, 'KEY')" class="border-2 border-blue-600 bg-blue-50 text-blue-700 font-bold py-2.5 px-1 rounded-xl text-xs transition">
+                        Key App<br><span class="text-sm font-extrabold">999.000đ</span>
+                    </button>
+                    <button id="btnPlanCombo" onclick="selectPlan(1499000, 'COMBO')" class="border-2 border-slate-200 bg-white text-slate-600 font-bold py-2.5 px-1 rounded-xl text-xs transition hover:border-slate-300">
+                        Combo Máy In<br><span class="text-sm font-extrabold">1.499.000đ</span>
+                    </button>
+                </div>
+
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 mb-4 inline-block">
+                    <img id="mainQrImage" src="https://img.vietqr.io/image/BIDV-6110552461-compact2.png?amount=999000&addInfo=MUA%20KEY%20FACEPOS&accountName=NGUYEN%20VAN%20HEN" alt="VietQR" class="w-56 h-auto mx-auto rounded-lg">
+                </div>
+
+                <div class="text-xs text-left space-y-2 text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                    <p><strong>Gói chọn:</strong> <span id="selectedPlanText" class="text-emerald-600 font-bold">Key Bản Quyền (999.000đ)</span></p>
+                    <p><strong>Nội dung CK:</strong> <span id="ckContentText" class="text-blue-600 font-bold font-mono">MUA KEY FACEPOS</span></p>
+                    <p><strong>Hỗ trợ Zalo:</strong> <span class="font-bold text-slate-800">0942.764.008</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
 
 <!-- Footer & Liên Hệ -->
 <footer class="bg-slate-950 text-slate-500 py-12 px-4 text-center text-xs">
@@ -862,7 +955,7 @@
         <p class="text-sm text-slate-400 mb-6">Liên hệ trực tiếp để nhận Key kích hoạt trong 3 phút hoặc tư vấn combo máy in.</p>
         
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <a href="https://zalo.me/0942764008" target="_blank" class="flex items-center justify-center gap-2.5 p-4 bg-blue-600/10 border border-blue-500/30 rounded-2xl hover:bg-blue-600/20 transition text-blue-400 font-bold text-sm">
+            <a href="https://zalo.me/0942764008" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 p-4 bg-blue-600/10 border border-blue-500/30 rounded-2xl hover:bg-blue-600/20 transition text-blue-400 font-bold text-sm">
                 <i class="fa-solid fa-comment-dots text-lg shrink-0"></i>
                 <span>Zalo: 0942.764.008</span>
             </a>
@@ -878,7 +971,7 @@
             </a>
         </div>
     </div>
-    <p>© 2026 FACEPOS - BÁN HÀNG IN BILL. Ứng dụng quản lý bán hàng & in hóa đơn POS đơn giản cho người Việt.</p>
+    <p>© 2026 HÊN NGUYỄN — FACEPOS, QUẢN LÝ KHO & SƠ ĐỒ CONT.</p>
 </footer>
 
 <!-- LIGHTBOX XEM ẢNH -->
@@ -907,8 +1000,28 @@
     </div>
 </div>
 
-<!-- JAVASCRIPT XỬ LÝ SIMULATOR & LIGHTBOX -->
+<!-- JAVASCRIPT CHUYỂN VIEW, SIMULATOR & LIGHTBOX -->
 <script>
+    function showView(viewName) {
+        const homeView = document.getElementById('homeView');
+        const faceposView = document.getElementById('faceposView');
+        const navHomeLink = document.getElementById('navHomeLink');
+        const navFaceposLink = document.getElementById('navFaceposLink');
+
+        if (viewName === 'facepos') {
+            homeView.classList.add('hidden');
+            faceposView.classList.remove('hidden');
+            if (navFaceposLink) navFaceposLink.classList.add('underline');
+            if (navHomeLink) navHomeLink.classList.remove('underline');
+        } else {
+            faceposView.classList.add('hidden');
+            homeView.classList.remove('hidden');
+            if (navHomeLink) navHomeLink.classList.add('underline');
+            if (navFaceposLink) navFaceposLink.classList.remove('underline');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     const BANK_CONFIG = {
         bankId: 'BIDV',
         accountNo: '6110552461',
@@ -1119,6 +1232,11 @@
             icon.classList.remove('fa-xmark');
             icon.classList.add('fa-bars');
         }
+    }
+
+    // Nếu mở trực tiếp bằng hash #facepos thì tự bật view FacePos
+    if (window.location.hash === '#facepos') {
+        showView('facepos');
     }
 </script>
 
